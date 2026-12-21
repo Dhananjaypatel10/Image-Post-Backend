@@ -1,7 +1,7 @@
-import app from "../app";
+import { Request, Response } from "express";
 import postModel from "../models/file.model";
 
-export const Posts = async (req, res) => {
+export const Posts = async (req: Request, res: Response) => {
   const image = await postModel.find();
 
   res.status(201).json({

@@ -1,8 +1,7 @@
 import path from "node:path"
 import multer from "multer"
-import app from "../app";
-
 import fs from "node:fs";
+import { Request, Response } from "express"
 import postModel from "../models/file.model";
 
 // Create uploads folder automatically
@@ -12,17 +11,17 @@ if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
+  destination: (req: Request, file: Express.Multer.File, cb: (error: Error | null, filename: string) => void) => {
     cb(null, uploadDir)
   },
 
-  filename: (req, file, cb) => {
+  filename: (req: Request, file: Express.Multer.File, cb: (error: Error | null, filename: string) => void) => {
     const newName = Date.now() + path.extname(file.originalname);
     cb(null, newName)
   }
 })
 
-const fileFilter = (req, file, cb) => {
+const fileFilter = (req: Request, file: Express.Multer.File, cb: (error: Error | null, acceptFile?: boolean) => void) => {
   if (file.mimetype.startsWith("image/")) {
     cb(null, true)
   }
@@ -42,12 +41,12 @@ const upload = multer({
 export default upload;
 
 
-export const Create = async (req, res) => {
-  const image = req.file
+export const Create = async (req: Request, res: Response) => {
+  const image = req.file;
   const caption = req.body.caption;
 
   const newPost = await postModel.create({
-    image: `http://localhost:3000/uploads/${image.filename}`,
+    image: `/uploads/${image.filename}`,
     caption
   })
   res.status(201).json({
