@@ -1,9 +1,10 @@
 import { Router } from "express";
-import upload, { Create } from "../controllers/create.js";
+import { Create } from "../controllers/create.js";
 import { Posts } from "../controllers/post.js";
 import { Login, register } from "../controllers/Register.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import userModel from "../models/auth.model.js"
+import upload from "../middleware/upload.js";
 
 const routes = Router()
 

@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/post.routes.js"
 import path from "node:path";
+
 const app = express();
 
 app.use(express.json()); //readble 
