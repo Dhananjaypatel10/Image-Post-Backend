@@ -1,11 +1,12 @@
 import { Router } from "express";
-import upload, { Create } from "../controllers/create";
-import { Posts } from "../controllers/post";
-import { Login, register } from "../controllers/Register";
-import { authMiddleware } from "../middleware/authMiddleware";
-import userModel from "../models/auth.model";
+import upload, { Create } from "../controllers/create.js";
+import { Posts } from "../controllers/post.js";
+import { Login, register } from "../controllers/Register.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
+import userModel from "../models/auth.model.js"
 
 const routes = Router()
+
 //Public
 routes.post("/register", register);
 routes.post("/login", Login);

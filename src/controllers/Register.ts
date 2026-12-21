@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { JWT_SECRET } from "../config/dotenv";
-import userModel from "../models/auth.model";
+import { JWT_SECRET } from "../config/dotenv.js";
+import userModel from "../models/auth.model.js";
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 
@@ -90,7 +90,7 @@ export const Login = async (req: Request, res: Response) => {
         name: existingUser.name,
         email: existingUser.email
       },
-     token
+      token
     });
   }
 

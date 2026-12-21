@@ -1,6 +1,6 @@
-import app from "./src/app.ts";
-import connectDB from "./src/config/db.ts";
-import { PORT } from "./src/config/dotenv.ts";
+import app from "./src/app.js";
+import connectDB from "./src/config/db.js";
+import { PORT } from "./src/config/dotenv.js";
 
 const startServer = async () => {
   try {

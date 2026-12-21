@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import postModel from "../models/file.model";
+import postModel from "../models/file.model.js";
 
 export const Posts = async (req: Request, res: Response) => {
   const image = await postModel.find();

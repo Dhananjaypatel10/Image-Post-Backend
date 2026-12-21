@@ -2,7 +2,7 @@ import path from "node:path"
 import multer from "multer"
 import fs from "node:fs";
 import { Request, Response } from "express"
-import postModel from "../models/file.model";
+import postModel from "../models/file.model.js";
 
 // Create uploads folder automatically
 const uploadDir = path.join(process.cwd(), "uploads");
@@ -40,18 +40,37 @@ const upload = multer({
 
 export default upload;
 
+export const Create = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const image = req.file;
+    const caption = req.body.caption;
 
-export const Create = async (req: Request, res: Response) => {
-  const image = req.file;
-  const caption = req.body.caption;
+    if (!image) {
+      res.status(400).json({
+        success: false,
+        message: "Image is required"
+      });
+      return;
+    }
 
-  const newPost = await postModel.create({
-    image: `/uploads/${image.filename}`,
-    caption
-  })
-  res.status(201).json({
-    success: true,
-    message: "Images upload Successfully",
-    data: newPost
-  })
-}
+    const newPost = await postModel.create({
+      image: `/uploads/${image.filename}`,
+      caption
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Images upload Successfully",
+      data: newPost
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Server Error"
+    });
+  }
+};

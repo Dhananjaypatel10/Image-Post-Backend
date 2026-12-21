@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { MONGO_URL } from "./dotenv";
+import { MONGO_URL } from "./dotenv.js";
 import dns from "node:dns";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
