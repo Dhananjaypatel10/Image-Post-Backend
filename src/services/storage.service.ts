@@ -1,16 +1,22 @@
-import { Imagekit } from "imagekit/nodejs"
-import { IMAGEKIT_PRIVATE_KEY } from "../config/dotenv.js"
+import ImageKit from "imagekit";
+import {
+  IMAGEKIT_PRIVATE_KEY,
+  IMAGEKIT_PUBLIC_KEY,
+  IMAGEKIT_URL_KEY
+} from "../config/dotenv.js";
 
-const imagekit = new Imagekit({
-  privatekey: IMAGEKIT_PRIVATE_KEY
-})
+const imagekit = new ImageKit({
+  publicKey: IMAGEKIT_PUBLIC_KEY,
+  privateKey: IMAGEKIT_PRIVATE_KEY,
+  urlEndpoint: IMAGEKIT_URL_KEY
+});
 
 export async function uploadImage(buffer: Buffer) {
-  const result = await imagekit.client.upload({
+
+  const result = await imagekit.upload({
     file: buffer.toString("base64"),
-    filename: `image-${Date.now()}.jpg`
-  })
+    fileName: `image-${Date.now()}.jpg`
+  });
 
   return result;
 }
-
