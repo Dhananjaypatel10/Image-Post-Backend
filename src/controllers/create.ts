@@ -45,6 +45,10 @@ export const Create = async (
   res: Response
 ): Promise<void> => {
   try {
+    console.log("Create API Called");
+    console.log("Uploaded File:", req.file);
+    console.log("Caption:", req.body.caption);
+
     const image = req.file;
     const caption = req.body.caption;
 
@@ -56,21 +60,34 @@ export const Create = async (
       return;
     }
 
+    if (!caption || !caption.trim()) {
+      res.status(400).json({
+        success: false,
+        message: "Caption is required"
+      });
+      return;
+    }
+
     const newPost = await postModel.create({
       image: `/uploads/${image.filename}`,
-      caption
+      caption: caption.trim()
     });
+
+    console.log("Post Saved:", newPost);
 
     res.status(201).json({
       success: true,
-      message: "Images upload Successfully",
+      message: "Image uploaded successfully!",
       data: newPost
     });
 
   } catch (error) {
+    console.error("CREATE POST ERROR:", error);
+
     res.status(500).json({
       success: false,
-      message: "Server Error"
+      message: "Image upload failed",
+      error: error instanceof Error ? error.message : "Unknown error"
     });
   }
 };
