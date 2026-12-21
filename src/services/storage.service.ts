@@ -1,4 +1,4 @@
-import { Imagekit } from "imagekit"
+import { Imagekit } from "imagekit/nodejs"
 import { IMAGEKIT_PRIVATE_KEY } from "../config/dotenv.js"
 
 const imagekit = new Imagekit({
